@@ -1,0 +1,28 @@
+# Render deploy config (not yet deployed -- see README).
+# Create a free Postgres database and a free Redis (Key Value) instance
+# in Render, then attach their URLs as DATABASE_URL / REDIS_URL.
+services:
+  - type: web
+    name: linkforge-api
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: linkforge-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: linkforge-redis
+          property: connectionString
+      - key: BASE_URL
+        sync: false
+      - key: API_KEY
+        sync: false
+        generateValue: true
+
+databases:
+  - name: linkforge-db
+    plan: free
