@@ -20,6 +20,17 @@ async def lifespan(app: FastAPI):
 def create_app() -> FastAPI:
     app = FastAPI(title=settings.app_name, lifespan=lifespan)
 
+    @app.get("/", tags=["root"])
+    def root():
+        return {
+            "name": "LinkForge API",
+            "message": "URL shortener + analytics API. See /docs to try it.",
+            "docs": "/docs",
+            "health": "/health",
+            "create_link": "POST /api/links",
+            "example_short_link": f"{settings.base_url}/teamforge",
+        }
+
     @app.get("/health", response_model=HealthResponse, tags=["health"])
     def health():
         db_status = "ok"
