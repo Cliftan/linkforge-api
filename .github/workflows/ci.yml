@@ -22,6 +22,6 @@ jobs:
       - name: Test
         run: pytest -q
         env:
-          DATABASE_URL: sqlite:///:memory:
-          REDIS_URL: redis://localhost:6379/0
+          DATABASE_URL: "sqlite:///:memory:"
+          REDIS_URL: "redis://localhost:6379/0"
           API_KEY: ""
